@@ -1,25 +1,29 @@
 pipeline {
     agent any
-    
-    tools {
-        jdk 'jdk17'
-        maven 'maven3'
+    tools{
+        maven 'maven3.9'
+        jdk 'JDK17'
     }
-    
-    stages {   
-        stage('Compile') {
+    stages {
+        stage('Git Checkout') {
             steps {
-            sh 'mvn compile'
+                git branch: 'main', url: 'https://github.com/Neeraj20012000/Boardgame1.git'
             }
         }
         
-        stage('Test') {
+          stage('Compile') {
+            steps {
+               sh 'mvn compile'
+            }
+        }
+        
+          stage('test') {
             steps {
                 sh 'mvn test'
             }
         }
         
-        stage('Build') {
+          stage('Build') {
             steps {
                 sh 'mvn package'
             }
